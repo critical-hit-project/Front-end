@@ -1,0 +1,138 @@
+:root {
+    --cor-principal: #0d0d0d;
+    --cor-superficie: #1a1a1a;
+    --cor-borda: #2a2a2a;
+    --cor-secundaria: #00c853;
+    --cor-secundaria-escura: #009624;
+    --cor-texto: #f1f1f1;
+    --cor-texto-suave: #9e9e9e;
+}
+
+body {
+    background-color: var(--cor-principal);
+    color: var(--cor-texto);
+    min-height: 100vh;
+}
+
+.text-verde {
+    color: var(--cor-secundaria) !important;
+}
+
+/* Botões verdes */
+.btn-verde {
+    background-color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+    color: var(--cor-principal);
+    font-weight: 600;
+}
+
+.btn-verde:hover,
+.btn-verde:focus {
+    background-color: var(--cor-secundaria-escura);
+    border-color: var(--cor-secundaria-escura);
+    color: var(--cor-texto);
+}
+
+.btn-verde:disabled {
+    background-color: var(--cor-borda);
+    border-color: var(--cor-borda);
+    color: var(--cor-texto-suave);
+}
+
+.btn-contorno-verde {
+    border: 1px solid var(--cor-secundaria);
+    color: var(--cor-secundaria);
+    background-color: transparent;
+}
+
+.btn-contorno-verde:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-principal);
+}
+
+/* Navbar */
+.navbar-loja {
+    background-color: var(--cor-superficie);
+    border-bottom: 2px solid var(--cor-secundaria);
+}
+
+/* Login */
+.card-login {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-top: 4px solid var(--cor-secundaria);
+}
+
+/* Campos */
+.form-control,
+.form-select {
+    background-color: var(--cor-principal);
+    border-color: var(--cor-borda);
+    color: var(--cor-texto);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--cor-principal);
+    border-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+    box-shadow: 0 0 0 0.2rem rgba(0, 200, 83, 0.25);
+}
+
+/* Cards dos jogos */
+.card-jogo {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.card-jogo:hover {
+    border-color: var(--cor-secundaria);
+    transform: translateY(-3px);
+}
+
+.card-jogo.no-carrinho {
+    border-color: var(--cor-secundaria);
+}
+
+.card-jogo-topo {
+    height: 120px;
+    background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria-escura));
+    font-size: 3rem;
+}
+
+.card-jogo .descricao {
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+}
+
+.preco {
+    color: var(--cor-secundaria);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.badge-genero {
+    background-color: var(--cor-principal);
+    border: 1px solid var(--cor-secundaria);
+    color: var(--cor-secundaria);
+}
+
+/* Carrinho */
+.offcanvas {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border-left: 2px solid var(--cor-secundaria);
+}
+
+.item-carrinho {
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.btn-remover-item {
+    color: var(--cor-texto-suave);
+}
+
+.btn-remover-item:hover {
+    color: #ff5252;
+}

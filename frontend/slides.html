@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical Hit - Pitch</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --verde: #00c853;
+            --verde-escuro: #009624;
+            --preto: #0d0d0d;
+            --superficie: #1a1a1a;
+            --borda: #2a2a2a;
+            --suave: #9e9e9e;
+            --r-background-color: var(--preto);
+            --r-link-color: var(--verde);
+            --r-link-color-hover: #69f0ae;
+            --r-selection-background-color: var(--verde);
+            --r-heading-text-transform: none;
+            --r-heading-font-weight: 700;
+        }
+        .reveal { font-size: 30px; }
+        .reveal h1, .reveal h2, .reveal h3 { color: #fff; }
+        .reveal h2 { border-bottom: 3px solid var(--verde); display: inline-block; padding-bottom: 6px; }
+        .verde { color: var(--verde); }
+        .suave { color: var(--suave); }
+        .reveal .progress { color: var(--verde); }
+        .reveal .controls { color: var(--verde); }
+
+        .grade { display: grid; gap: 18px; margin-top: 24px; }
+        .g2 { grid-template-columns: repeat(2, 1fr); }
+        .g3 { grid-template-columns: repeat(3, 1fr); }
+        .g4 { grid-template-columns: repeat(4, 1fr); }
+
+        .card {
+            background: var(--superficie);
+            border: 1px solid var(--borda);
+            border-top: 4px solid var(--verde);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: left;
+            font-size: 0.65em;
+        }
+        .card h4 { margin: 0 0 8px 0; color: var(--verde); font-size: 1.2em; }
+        .card.vermelho { border-top-color: #ff5252; }
+        .card.vermelho h4 { color: #ff5252; }
+
+        .numero { font-size: 2.2em; font-weight: 800; color: var(--verde); line-height: 1; }
+        .rotulo { color: var(--suave); font-size: 0.8em; }
+
+        .reveal table { font-size: 0.55em; margin-top: 20px; }
+        .reveal table th { color: var(--verde); border-bottom: 2px solid var(--verde); }
+        .reveal table td { border-bottom: 1px solid var(--borda); }
+
+        .mermaid { background: transparent; font-size: 16px; }
+        .mermaid svg { max-height: 560px; }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid var(--verde);
+            color: var(--verde);
+            border-radius: 20px;
+            padding: 2px 12px;
+            margin: 4px;
+            font-size: 0.55em;
+        }
+        .regras { width: 900px; margin: 24px auto 0 auto; }
+        .regras .card { font-size: 0.8em; padding: 24px 32px; }
+        .regras .card h4 { font-size: 1.3em; margin-bottom: 14px; }
+        .regras ul { list-style: none; margin: 0; padding: 0; }
+        .regras li { padding: 8px 0; border-bottom: 1px solid var(--borda); color: var(--suave); }
+        .regras li:last-child { border-bottom: none; }
+        .regras li.destaque { color: #fff; font-weight: 700; }
+        .regras li.destaque::before { content: "★ "; color: var(--verde); }
+        .passos { font-size: 0.65em; text-align: left; }
+        .passos li { margin-bottom: 10px; }
+        .voltar {
+            position: fixed; top: 14px; left: 14px; z-index: 30;
+            color: var(--suave); font-size: 14px; text-decoration: none;
+            font-family: sans-serif;
+        }
+        .voltar:hover { color: var(--verde); }
+    </style>
+</head>
+<body>
+<a class="voltar" href="loja.html"><i class="bi bi-arrow-left"></i> Loja</a>
+
+<div class="reveal">
+    <div class="slides">
+
+        <!-- 1. Capa -->
+        <section>
+            <i class="bi bi-controller verde" style="font-size: 3.5em;"></i>
+            <h1>Critical <span class="verde">Hit</span></h1>
+            <p class="suave">Loja de jogos digitais em microsserviços</p>
+            <div>
+                <span class="tag">Java 21</span>
+                <span class="tag">Spring Boot 4</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Docker</span>
+            </div>
+        </section>
+
+        <!-- 2. Problema -->
+        <section>
+            <h2>Por que microsserviços?</h2>
+            <div class="grade g3">
+                <div class="card">
+                    <h4><i class="bi bi-shield-check"></i> Isolamento</h4>
+                    Se um serviço cai, os outros continuam no ar.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-arrows-angle-expand"></i> Escala</h4>
+                    Dá para escalar só o serviço que recebe mais acesso.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-people"></i> Equipe</h4>
+                    Cada pessoa cuida de um serviço sem travar a outra.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-arrow-repeat"></i> Deploy independente</h4>
+                    Atualiza um serviço sem parar o sistema todo.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-database"></i> Dados separados</h4>
+                    Cada serviço é dono do seu schema.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-puzzle"></i> Responsabilidade única</h4>
+                    Cada serviço faz uma coisa só, e bem feita.
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Solução -->
+        <section>
+            <h2>A solução</h2>
+            <p class="suave" style="font-size: 0.7em;">3 serviços independentes, cada um com uma função e seus próprios dados</p>
+            <div class="grade g3">
+                <div class="card">
+                    <h4><i class="bi bi-joystick"></i> jogo-service</h4>
+                    Catálogo: cadastrar, editar, habilitar e buscar jogos.
+                    <p class="suave">:8081 · schema <code>jogo</code></p>
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-person"></i> usuario-service</h4>
+                    Cadastro, login, carteira e jogos adquiridos.
+                    <p class="suave">:8082 · schema <code>usuario</code></p>
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-cart3"></i> loja-service</h4>
+                    Carrinho: valida os jogos e efetiva a compra.
+                    <p class="suave">:8080 · schema <code>loja</code></p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 18px;">
+                <h4><i class="bi bi-boxes"></i> lib</h4>
+                Biblioteca compartilhada com DTOs, exceções e formato padrão de erro.
+            </div>
+        </section>
+
+        <!-- 4. Arquitetura -->
+        <section>
+            <h2>Arquitetura</h2>
+            <div class="mermaid">
+flowchart LR
+    U([Cliente]) --> L[loja-service<br/>:8080]
+    U --> J[jogo-service<br/>:8081]
+    U --> US[usuario-service<br/>:8082]
+    L -->|GET /jogos/id| J
+    L -->|POST /compras/efetivar| US
+    J --> DB[(PostgreSQL 16<br/>critical_hit)]
+    US --> DB
+    L --> DB
+    LIB[[lib<br/>DTOs + exceções]] -.jar.-> J
+    LIB -.jar.-> US
+    LIB -.jar.-> L
+            </div>
+            <p class="suave" style="font-size: 0.55em;">Nenhum serviço lê o banco de outro. Eles só conversam por HTTP.</p>
+        </section>
+
+        <!-- 5. Fluxo da compra -->
+        <section>
+            <h2>Fluxo da compra</h2>
+            <div class="mermaid">
+sequenceDiagram
+    actor C as Cliente
+    participant L as loja
+    participant J as jogo
+    participant U as usuario
+    C->>L: POST /carrinho
+    L->>L: remove ids repetidos
+    L->>L: carrinho ABERTO
+    loop cada jogo
+        L->>J: GET /jogos/{id}
+        J-->>L: preço + disponível
+    end
+    L->>U: POST /compras/efetivar
+    U->>U: valida saldo e posse
+    U->>U: debita carteira
+    U-->>L: 201
+    L->>L: carrinho FINALIZADO
+    L-->>C: 201
+            </div>
+            <p class="suave" style="font-size: 0.55em;">Em qualquer erro o carrinho fica <span class="verde">CANCELADO</span>.</p>
+        </section>
+
+        <!-- 6. Dados -->
+        <section>
+            <h2>Dados por schema</h2>
+            <div class="mermaid">
+erDiagram
+    JOGO {
+        bigint id PK
+        varchar nome
+        varchar genero
+        numeric preco
+        boolean habilitado
+    }
+    USUARIO {
+        bigint id PK
+        varchar nome
+        varchar email UK
+        varchar senha_hash
+        numeric carteira
+    }
+    JOGO_ADQUIRIDO {
+        bigint id PK
+        bigint usuario_id FK
+        bigint jogo_id
+        timestamp data_aquisicao
+    }
+    CARRINHO {
+        bigint id PK
+        bigint usuario_id
+        numeric valor_total
+        varchar status
+    }
+    ITEM_CARRINHO {
+        bigint id PK
+        bigint carrinho_id FK
+        bigint jogo_id
+        numeric preco
+    }
+    USUARIO ||--o{ JOGO_ADQUIRIDO : possui
+    CARRINHO ||--|{ ITEM_CARRINHO : contem
+            </div>
+            <p class="suave" style="font-size: 0.55em;"><code>jogo_id</code> e <code>usuario_id</code> entre schemas são só referências, não chaves estrangeiras.</p>
+        </section>
+
+        <!-- Regras de negócio -->
+        <section>
+            <h2>Regras de negócio</h2>
+            <!-- Os 3 cards ficam empilhados; aperte → para passar de um para o outro -->
+            <div class="r-stack regras">
+                <div class="card fragment fade-out" data-fragment-index="0">
+                    <h4><i class="bi bi-joystick"></i> Jogo</h4>
+                    <ul>
+                        <li class="destaque">Todo jogo nasce desabilitado</li>
+                        <li>Só jogos habilitados vão para o catálogo</li>
+                        <li><code>alterarStatus</code> liga e desliga a venda</li>
+                        <li>Nome, gênero e preço obrigatórios</li>
+                        <li>Preço positivo, até 2 casas</li>
+                    </ul>
+                </div>
+                <div class="card fragment fade-in-then-out" data-fragment-index="0">
+                    <h4><i class="bi bi-person"></i> Usuário</h4>
+                    <ul>
+                        <li class="destaque">Sem saldo suficiente, sem compra (422)</li>
+                        <li class="destaque">Não compra jogo que já tem (409)</li>
+                        <li>E-mail único (409)</li>
+                        <li>Senha salva só como hash PBKDF2</li>
+                        <li>Login inválido dá 401</li>
+                        <li>Carteira travada durante o débito</li>
+                        <li>Banco barra jogo repetido por usuário</li>
+                    </ul>
+                </div>
+                <div class="card fragment fade-in" data-fragment-index="1">
+                    <h4><i class="bi bi-cart3"></i> Carrinho</h4>
+                    <ul>
+                        <li class="destaque">Ids repetidos viram um item só</li>
+                        <li class="destaque">ABERTO → FINALIZADO ou CANCELADO</li>
+                        <li>Pelo menos 1 jogo por compra</li>
+                        <li>Jogo precisa existir e estar habilitado</li>
+                        <li>Preço vem do jogo-service, não do cliente</li>
+                        <li>Carrinho cancelado fica como histórico</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="suave" style="font-size: 0.5em; margin-top: 14px;"><span class="verde">★</span> regras principais · aperte → para ver Jogo, Usuário e Carrinho</p>
+        </section>
+
+        <!-- 7. Tecnologias -->
+        <section>
+            <h2>Tecnologias</h2>
+            <table>
+                <thead><tr><th>Camada</th><th>Tecnologia</th></tr></thead>
+                <tbody>
+                <tr><td>Linguagem</td><td>Java 21</td></tr>
+                <tr><td>Framework</td><td>Spring Boot 4.1.1 (Web MVC, Data JPA, Validation, Actuator)</td></tr>
+                <tr><td>Entre serviços</td><td>WebClient (HTTP síncrono)</td></tr>
+                <tr><td>Banco</td><td>PostgreSQL 16, um schema por serviço</td></tr>
+                <tr><td>Migrations</td><td>Flyway</td></tr>
+                <tr><td>Documentação</td><td>Swagger / springdoc-openapi</td></tr>
+                <tr><td>Senha</td><td>PBKDF2 + SHA-256, 120.000 iterações</td></tr>
+                <tr><td>Infra</td><td>Docker + Docker Compose</td></tr>
+                <tr><td>Front (extra)</td><td>HTML, CSS, JS + Bootstrap 5.3, servido por nginx</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 8. Números -->
+        <section>
+            <h2>Em números</h2>
+            <div class="grade g4">
+                <div class="card"><div class="numero">3</div><div class="rotulo">microsserviços</div></div>
+                <div class="card"><div class="numero">4</div><div class="rotulo">containers</div></div>
+                <div class="card"><div class="numero">22</div><div class="rotulo">endpoints REST</div></div>
+                <div class="card"><div class="numero">5</div><div class="rotulo">migrations Flyway</div></div>
+                <div class="card"><div class="numero">~1.200</div><div class="rotulo">linhas de backend</div></div>
+                <div class="card"><div class="numero">3</div><div class="rotulo">schemas no banco</div></div>
+                <div class="card"><div class="numero">10</div><div class="rotulo">jogos padrão</div></div>
+                <div class="card"><div class="numero">2</div><div class="rotulo">usuários padrão</div></div>
+            </div>
+        </section>
+
+        <!-- 9. Destaques -->
+        <section>
+            <h2>Destaques</h2>
+            <div class="grade g2">
+                <div class="card"><h4><i class="bi bi-database"></i> Schema por serviço</h4>Ninguém acessa a tabela de outro serviço.</div>
+                <div class="card"><h4><i class="bi bi-shield-lock"></i> Senha com hash</h4>PBKDF2 com sal aleatório. Nunca em texto.</div>
+                <div class="card"><h4><i class="bi bi-lock"></i> Trava na carteira</h4>Lock no banco evita débito duplo ao mesmo tempo.</div>
+                <div class="card"><h4><i class="bi bi-cart-check"></i> Sem jogo repetido</h4><code>LinkedHashSet</code> remove ids repetidos no carrinho.</div>
+                <div class="card"><h4><i class="bi bi-boxes"></i> lib compartilhada</h4>Mesmos DTOs e mesmo formato de erro nos 3 serviços.</div>
+                <div class="card"><h4><i class="bi bi-heart-pulse"></i> Health check</h4><code>/actuator/health</code> em cada serviço.</div>
+            </div>
+        </section>
+
+        <!-- Extra: Frontend -->
+        <section>
+            <h2>Extra: loja web</h2>
+            <p class="suave" style="font-size: 0.7em;">Uma interface simples que consome os 3 serviços</p>
+            <div class="grade g3">
+                <div class="card">
+                    <h4><i class="bi bi-box-arrow-in-right"></i> Login</h4>
+                    Entra com e-mail e senha do usuario-service.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-funnel"></i> Catálogo</h4>
+                    Cards dos jogos com filtro por nome e gênero.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-cart3"></i> Carrinho</h4>
+                    Painel lateral com itens, total e botão de pagar.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-check2-circle"></i> Adquirido</h4>
+                    Jogos que o usuário já tem aparecem marcados.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-wallet2"></i> Saldo</h4>
+                    Mostra a carteira e atualiza depois da compra.
+                </div>
+                <div class="card">
+                    <h4><i class="bi bi-heart-pulse"></i> Painel do adm</h4>
+                    Status dos 3 serviços em tempo real.
+                </div>
+            </div>
+            <p class="suave" style="font-size: 0.55em; margin-top: 18px;">
+                Tema preto e verde · Bootstrap 5.3 · nginx na porta 3000
+            </p>
+        </section>
+
+        <!-- 10. Demo -->
+        <section>
+            <h2>Demo</h2>
+            <ol class="passos">
+                <li><span class="verde">jogo</span>: <code>GET /jogos/habilitados</code> lista o catálogo</li>
+                <li><span class="verde">usuario</span>: <code>GET /usuarios/1</code> mostra o saldo do adm (R$ 500)</li>
+                <li><span class="verde">loja</span>: <code>POST /carrinho</code> com <code>[3, 3]</code>. Vira 1 item só</li>
+                <li><span class="verde">usuario</span>: saldo caiu e o jogo aparece em <code>jogos-adquiridos</code></li>
+                <li><span class="verde">loja</span>: comprar o jogo 10 (desabilitado). Carrinho <code>CANCELADO</code></li>
+                <li><span class="verde">loja</span>: <code>GET /carrinho/status/CANCELADO</code></li>
+            </ol>
+            <p class="suave" style="font-size: 0.55em;">
+                Swagger:
+                <a href="http://localhost:8081/swagger-ui/index.html" target="_blank"><i class="bi bi-joystick"></i> jogo</a> ·
+                <a href="http://localhost:8082/swagger-ui/index.html" target="_blank"><i class="bi bi-person"></i> usuario</a> ·
+                <a href="http://localhost:8080/swagger-ui/index.html" target="_blank"><i class="bi bi-cart3"></i> loja</a>
+                <br>
+                Extra: a mesma compra pela <a href="index.html" target="_blank">loja web</a>
+            </p>
+        </section>
+
+        <!-- 11. Limitações -->
+        <section>
+            <h2>Limitações</h2>
+            <table>
+                <thead><tr><th>Limitação</th><th>Impacto</th></tr></thead>
+                <tbody>
+                <tr><td>Erros viram 500 sem mensagem</td><td>o usuário não sabe por que a compra falhou</td></tr>
+                <tr><td>Sem autenticação real (JWT)</td><td>o login não gera token</td></tr>
+                <tr><td>Comunicação só síncrona</td><td>se um serviço cair, a compra não fecha</td></tr>
+                <tr><td>Poucos testes</td><td>regras de negócio sem teste automático</td></tr>
+                <tr><td>WebClient sem timeout</td><td>um serviço lento trava a compra</td></tr>
+                <tr><td>Sem healthcheck no compose</td><td>a subida depende de <code>restart: on-failure</code></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 12. Futuro -->
+        <section>
+            <h2>Próximos passos</h2>
+            <div class="grade g2">
+                <div class="card">
+                    <h4>Curto prazo</h4>
+                    <ul>
+                        <li>Tratador de erros (409, 422, 404)</li>
+                        <li>Spring Security + JWT</li>
+                        <li>JUnit, Mockito, Testcontainers</li>
+                        <li>Healthcheck no compose</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Médio prazo</h4>
+                    <ul>
+                        <li>API Gateway</li>
+                        <li>RabbitMQ para a compra assíncrona</li>
+                        <li>CI/CD com GitHub Actions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. Encerramento -->
+        <section>
+            <i class="bi bi-controller verde" style="font-size: 3em;"></i>
+            <h1>Obrigado!</h1>
+            <p class="suave">Critical <span class="verde">Hit</span> · Perguntas?</p>
+        </section>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    mermaid.initialize({
+        startOnLoad: false,
+        theme: "dark",
+        themeVariables: {
+            primaryColor: "#1a1a1a",
+            primaryTextColor: "#f1f1f1",
+            primaryBorderColor: "#00c853",
+            lineColor: "#00c853",
+            secondaryColor: "#0d0d0d",
+            tertiaryColor: "#1a1a1a",
+            actorBkg: "#1a1a1a",
+            actorBorder: "#00c853",
+            signalColor: "#f1f1f1",
+            noteBkgColor: "#009624",
+            noteTextColor: "#ffffff",
+        },
+    });
+
+    // Desenha o diagrama só quando o slide aparece (slide escondido mede 0 px)
+    function desenhar(slide) {
+        const nos = slide.querySelectorAll(".mermaid:not([data-processed])");
+        if (nos.length) mermaid.run({ nodes: nos });
+    }
+
+    Reveal.initialize({
+        hash: true,
+        slideNumber: "c/t",
+        transition: "slide",
+        width: 1280,
+        height: 720,
+    }).then(() => desenhar(Reveal.getCurrentSlide()));
+
+    Reveal.on("slidechanged", (evento) => desenhar(evento.currentSlide));
+</script>
+</body>
+</html>
